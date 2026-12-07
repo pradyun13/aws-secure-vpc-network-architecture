@@ -205,18 +205,3 @@ The security features (private RDS, S3 endpoint, SSM) add almost no cost. Delete
 
 ---
 
-## 11. Cleanup
-
-1. Terminate the EC2 instance
-2. Delete the RDS instance (and snapshots you don't need)
-3. Delete the NAT Gateway, wait for `deleted`, then **release the Elastic IP**
-4. Delete the VPC endpoint
-5. Empty and delete the S3 bucket
-6. Detach and delete the Internet Gateway
-7. Delete subnets, then custom route tables, then security groups (`db-sg` before `app-sg` if they reference each other)
-8. Delete the VPC
-9. Delete IAM role / instance profile and the Secrets Manager secret
-10. Check **Cost Explorer** and the **Elastic IPs** page the next day
-
-
----
