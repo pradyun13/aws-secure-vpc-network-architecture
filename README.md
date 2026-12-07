@@ -218,4 +218,5 @@ The security features (private RDS, S3 endpoint, SSM) add almost no cost. Delete
 9. Delete IAM role / instance profile and the Secrets Manager secret
 10. Check **Cost Explorer** and the **Elastic IPs** page the next day
 
+
 ---
