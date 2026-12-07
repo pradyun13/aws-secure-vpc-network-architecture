@@ -48,8 +48,6 @@ Secure AWS networking architecture with public/private subnet segmentation, priv
 
 ![Traffic flow](architecture/traffic-flow.png)
 
-> If your build differs (for example a single database subnet tier shared with the app tier, or no NAT), update the table and diagrams to match the real implementation.
-
 ---
 
 ## 3. Component Reference
@@ -231,7 +229,3 @@ The security features (private RDS, S3 endpoint, SSM) add almost no cost. Delete
 - **"How do you access a private DB for debugging?"** SSM port forwarding through the app server; no bastion, no open ports, fully audited.
 - **"Security group vs NACL?"** Stateful, instance-level, allow-only vs stateless, subnet-level, allow and deny.
 - **"What would you change for production?"** NAT per AZ, Multi-AZ RDS, ALB + WAF in public subnets, VPC Flow Logs, SSM interface endpoints, IaC (Terraform/CloudFormation).
-
-## License
-
-MIT
