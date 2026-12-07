@@ -2,8 +2,6 @@
 
 Secure AWS networking architecture with public/private subnet segmentation, private RDS MySQL, S3 Gateway VPC Endpoint and keyless EC2 administration using AWS Systems Manager.
 
-> **Note:** Replace placeholders (`<ACCOUNT_ID>`, `<APP_BUCKET>`, resource IDs) with your own values, and make sure the docs reflect what you actually built.
-
 ![VPC Architecture](architecture/vpc-architecture.png)
 
 ---
