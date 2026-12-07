@@ -219,13 +219,3 @@ The security features (private RDS, S3 endpoint, SSM) add almost no cost. Delete
 10. Check **Cost Explorer** and the **Elastic IPs** page the next day
 
 ---
-
-## 12. Interview Talking Points
-
-- **"What makes a subnet public?"** Its route table has a route to an Internet Gateway; nothing else. A public IP and a permissive security group are also needed for reachability.
-- **"NAT Gateway vs IGW?"** The IGW is a two-way path for resources with public IPs. The NAT lets private resources initiate outbound connections only.
-- **"Why did S3 not go through the NAT?"** The endpoint's S3 prefix-list route is more specific than `0.0.0.0/0`, so it wins (longest-prefix match). It is also free.
-- **"How do you secure RDS?"** No public IP, isolated subnets with no internet route, SG-to-SG rule on 3306, TLS, encryption at rest, secrets in Secrets Manager, least-privilege DB users.
-- **"How do you access a private DB for debugging?"** SSM port forwarding through the app server; no bastion, no open ports, fully audited.
-- **"Security group vs NACL?"** Stateful, instance-level, allow-only vs stateless, subnet-level, allow and deny.
-- **"What would you change for production?"** NAT per AZ, Multi-AZ RDS, ALB + WAF in public subnets, VPC Flow Logs, SSM interface endpoints, IaC (Terraform/CloudFormation).
